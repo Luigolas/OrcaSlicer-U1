@@ -40,7 +40,7 @@ which would remove the presets above. New versions of the fork are on its GitHub
 `SnapmakerApp` holds everything Snapmaker's pages need of the application, which Snapmaker Orca spreads over its main
 classes. OrcaSlicer's own files call it from few places: `MainFrame::show_snapmaker_device()`,
 `Plater::print_with_snapmaker_page()`, `GUI_App::handle_web_request()` and `GUI_App::shutdown()`, and the home page
-has a row for the account. Keep it that way, so merging a new
+has a row for the account. Its build setup is `src/slic3r/GUI/Snapmaker/Snapmaker.cmake`. Keep it that way, so merging a new
 OrcaSlicer rarely conflicts.
 
 ## Staying current
