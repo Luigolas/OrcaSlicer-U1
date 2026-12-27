@@ -3159,17 +3159,6 @@ wxMenu* MainFrame::generate_help_menu()
         [](wxCommandEvent&) { wxGetApp().keyboard_shortcuts(ShortcutContext::Global); });
     // Show Beginner's Tutorial
     append_menu_item(helpMenu, wxID_ANY, _L("Setup Wizard"), _L("Setup Wizard"), [](wxCommandEvent &) {wxGetApp().ShowUserGuide();});
-    append_menu_item(helpMenu, wxID_ANY, _L("Snapmaker Account") + dots, _L("Sign in to or out of your Snapmaker account"), [](wxCommandEvent&) {
-        SnapmakerApp& snapmaker = SnapmakerApp::get();
-        if (!snapmaker.user()->is_user_login()) {
-            snapmaker.request_login();
-            return;
-        }
-        MessageDialog dialog(nullptr, format_wxstr(_L("You are signed in to Snapmaker as %1%. Sign out?"), snapmaker.user()->get_user_name()),
-                             _L("Snapmaker Account"), wxYES_NO | wxICON_QUESTION);
-        if (dialog.ShowModal() == wxID_YES)
-            snapmaker.request_logout();
-    });
 
     helpMenu->AppendSeparator();
 

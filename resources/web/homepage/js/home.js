@@ -13,6 +13,7 @@ function OnInit()
 
 	SendMsg_GetLoginInfo();
 	SendMsg_GetBambuLoginInfo();
+	SendSimpleCommand("get_snapmaker_login_info");
 	SendMsg_GetRecentFile();
 	SendMsg_GetStaffPick();
 
@@ -119,6 +120,10 @@ function HandleStudio( pVal )
     SetBambuLoginInfo(pVal["data"]["avatar"], pVal["data"]["name"]);
   } else if (strCmd == "studio_bambu_useroffline") {
     SetBambuUserOffline();
+  } else if (strCmd == "snapmaker_userlogin") {
+    SetAccountSignedIn("snapmaker", pVal["data"]["avatar"], pVal["data"]["name"], pVal["data"]["account"]);
+  } else if (strCmd == "snapmaker_useroffline") {
+    SetAccountSignedOut("snapmaker");
   } else if (strCmd == "studio_set_mallurl") {
     SetMallUrl(pVal["data"]["url"]);
   } else if (strCmd == "studio_clickmenu") {
@@ -220,6 +225,8 @@ function GotoMenu( strMenu )
 
 /*----Everything that differs between the two cloud providers lives here----*/
 var AccountRows = {
+  snapmaker: { row: "#SnapmakerAccount", name: "#SnapmakerUserName", avatar: "#SnapmakerAvatarIcon", dot: null,
+           loginCmd: "homepage_snapmaker_login_or_register", logoutCmd: "homepage_snapmaker_logout" },
   orca:  { row: "#OrcaAccount",  name: "#UserName",      avatar: "#UserAvatarIcon",  dot: null,
            loginCmd: "homepage_orca_login_or_register",  logoutCmd: "homepage_orca_logout" },
   bambu: { row: "#BambuAccount", name: "#BambuUserName", avatar: "#BambuAvatarIcon", dot: "#BambuStatusDot",

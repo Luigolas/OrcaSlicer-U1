@@ -10,6 +10,7 @@
 #include <boost/log/trivial.hpp>
 #include <boost/regex.hpp>
 #include <boost/nowide/fstream.hpp>
+#include <wx/event.h>
 #include <wx/webview.h>
 
 #include "SSWCP.hpp"
@@ -28,6 +29,9 @@
 namespace Slic3r { namespace GUI {
 
 namespace {
+
+// Set while the user is signed in, so the next start signs in again.
+constexpr const char* SIGNED_IN_KEY = "snapmaker_signed_in";
 
 // Fixed, because the pages' own storage belongs to their address. 13618 is OrcaSlicer's login callback and 13619 its
 // MCP server.
@@ -158,6 +162,15 @@ void SnapmakerApp::start()
     m_started = m_page_http_server.start(PAGE_PORT);
     if (!m_started)
         BOOST_LOG_TRIVIAL(error) << "Snapmaker: the page server did not start, Snapmaker's pages are not available";
+
+    // The Device page reconnects to its printer and camera when the application comes back to the front.
+    if (!m_watches_activation) {
+        m_watches_activation = true;
+        wxGetApp().Bind(wxEVT_ACTIVATE_APP, [](wxActivateEvent& event) {
+            SnapmakerApp::get().notify_foreground_change(event.GetActive());
+            event.Skip();
+        });
+    }
 }
 
 void SnapmakerApp::stop()
@@ -247,6 +260,7 @@ void SnapmakerApp::request_logout()
 
     const std::string token = m_user.get_user_token();
     m_user.clear();
+    wxGetApp().app_config->set_bool(SIGNED_IN_KEY, false);
     user_login_notify(m_user.state());
     if (token.empty())
         return;
@@ -262,6 +276,7 @@ void SnapmakerApp::on_token_captured(std::size_t generation)
 {
     if (!is_token_refresh_current(generation))
         return;
+    wxGetApp().app_config->set_bool(SIGNED_IN_KEY, true);
     m_last_refresh = std::chrono::system_clock::now();
     m_refreshing   = false;
     if (m_timeout_timer)
@@ -281,8 +296,48 @@ void SnapmakerApp::maybe_refresh_login()
     const auto now = std::chrono::system_clock::now();
     if (now - m_last_refresh < REFRESH_INTERVAL || now - m_last_attempt < REFRESH_RETRY)
         return;
+    silent_login();
+}
 
-    m_last_attempt = now;
+void SnapmakerApp::restore_login()
+{
+    if (m_restored_login || m_user.is_user_login() || m_login_showing || m_refreshing)
+        return;
+    m_restored_login = true;
+    if (wxGetApp().app_config->get_bool(SIGNED_IN_KEY) && !wxGetApp().app_config->get_stealth_mode())
+        silent_login();
+}
+
+bool SnapmakerApp::handle_home_command(const std::string& command)
+{
+    if (command == "get_snapmaker_login_info")
+        wxGetApp().CallAfter([this] {
+            send_account_to_home();
+            restore_login();
+        });
+    else if (command == "homepage_snapmaker_login_or_register")
+        wxGetApp().CallAfter([this] { request_login(); });
+    else if (command == "homepage_snapmaker_logout")
+        wxGetApp().CallAfter([this] { request_logout(); });
+    else
+        return false;
+    return true;
+}
+
+void SnapmakerApp::send_account_to_home()
+{
+    nlohmann::json message = {{"command", "snapmaker_useroffline"}, {"sequence_id", "10001"}};
+    if (m_user.is_user_login()) {
+        message["command"] = "snapmaker_userlogin";
+        message["data"]    = {{"avatar", m_user.get_user_icon_url()}, {"name", m_user.get_user_name()}, {"account", m_user.get_user_account()}};
+    }
+    // from_u8 and no Format: a name can hold any character.
+    wxGetApp().run_script("window.postMessage(" + from_u8(message.dump(-1, ' ', true, nlohmann::json::error_handler_t::replace)) + ")");
+}
+
+void SnapmakerApp::silent_login()
+{
+    m_last_attempt = std::chrono::system_clock::now();
     m_refreshing   = true;
     ++m_refresh_generation;
     if (!m_timeout_timer) {
@@ -428,7 +483,11 @@ void SnapmakerApp::show_device_page(bool reload)
 // Pages ---------------------------------------------------------------------------------------------------------------
 
 void SnapmakerApp::recent_file_notify(const nlohmann::json& data) { notify(m_recent_file_subscribers, data); }
-void SnapmakerApp::user_login_notify(const nlohmann::json& data) { notify(m_user_login_subscribers, data); }
+void SnapmakerApp::user_login_notify(const nlohmann::json& data)
+{
+    send_account_to_home();
+    notify(m_user_login_subscribers, data);
+}
 void SnapmakerApp::device_card_notify(const nlohmann::json& data) { notify(m_device_card_subscribers, data); }
 
 void SnapmakerApp::page_state_notify_webview(wxWebView* webview, const std::string& state)

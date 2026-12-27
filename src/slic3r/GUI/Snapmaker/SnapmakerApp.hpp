@@ -129,6 +129,8 @@ public:
     bool           is_token_refresh_current(std::size_t generation) const { return generation == m_refresh_generation; }
     std::size_t    token_refresh_generation() const { return m_refresh_generation; }
     static bool    china_region();
+    // The account row of the home page: true if the command was one of its.
+    bool           handle_home_command(const std::string& command);
 
     // Printer. Safe from any thread.
     void                           get_connect_host(std::shared_ptr<SnapmakerHost>& host);
@@ -175,6 +177,9 @@ private:
     SnapmakerApp() = default;
 
     void maybe_refresh_login();
+    void restore_login();
+    void silent_login();
+    void send_account_to_home();
     void open_login(bool visible);
     void drop_hidden_login();
     void stop_silent_refresh();
@@ -185,6 +190,7 @@ private:
     SMUserLogin*  m_login_dialog{nullptr};
     bool          m_login_showing{false};
     bool          m_refreshing{false};
+    bool          m_restored_login{false};
     std::size_t   m_refresh_generation{0};
     std::chrono::system_clock::time_point m_last_refresh{};
     std::chrono::system_clock::time_point m_last_attempt{};
@@ -201,6 +207,7 @@ private:
     WebDeviceDialog*   m_device_dialog{nullptr};
     WebPreprintDialog* m_preprint_dialog{nullptr};
     bool               m_started{false};
+    bool               m_watches_activation{false};
 };
 
 } // namespace GUI
