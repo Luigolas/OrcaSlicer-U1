@@ -17,7 +17,8 @@ OrcaSlicer and adds a small set of U1 changes, so it can follow OrcaSlicer.
 - **Tool changes:** the options `tool_change_temprature_wait` and `delta_temperature` (Preheat delta temperature),
   and Snapmaker's 2026-12-04 machine G-code.
 - **Presets:** the U1 process and filament presets OrcaSlicer lacks, under Snapmaker's names, so a project saved in
-  Snapmaker Orca finds them. `scripts/import_snapmaker_profiles.py` writes them.
+  Snapmaker Orca finds them. `scripts/import_snapmaker_profiles.py` writes them. The Generic PLA presets heat the bed to
+  Snapmaker's 65 °C.
 
 ## Different from Snapmaker Orca
 

@@ -8,7 +8,8 @@ Bring this fork up to date: merge OrcaSlicer, then import Snapmaker's newest U1 
 Run it on a clean checkout. It commits on the current branch and pushes nothing.
 
 resources/profiles/Snapmaker.json is a generated index that both sides change, so a conflict in it is resolved
-by rebuilding it. Any other conflict stops the script with the merge still open: resolve it, `git commit`, and
+by rebuilding it. The Generic PLA presets differ from OrcaSlicer's by the bed temperature the import writes, so a
+conflict in one takes OrcaSlicer's and imports again. Any other conflict stops the script with the merge still open: resolve it, `git commit`, and
 run the script again to finish the profile part.
 """
 
@@ -26,6 +27,8 @@ INDEX = "resources/profiles/Snapmaker.json"
 VERSION = re.compile(r'("version":\s*")([0-9]+(?:\.[0-9]+){3})(")')
 # Added to the third field of OrcaSlicer's bundle version, so the fork's bundle is always the newer one.
 FORK_OFFSET = 50
+# Files the import writes again, whatever they hold.
+REWRITTEN = re.compile(r"^resources/profiles/Snapmaker/filament/Generic PLA\b.* @U1 .*\.json$")
 
 
 def git(*args, check=True, capture=True):
@@ -71,12 +74,13 @@ def main():
                check=False, capture=False).returncode:
             conflicts = git("diff", "--name-only", "--diff-filter=U").stdout.split("\n")
             conflicts = [c for c in conflicts if c]
-            if conflicts != [INDEX]:
+            others = [c for c in conflicts if c != INDEX and not REWRITTEN.search(c)]
+            if others or not conflicts:
                 sys.exit("resolve these, `git commit`, then run this again with --skip-merge:\n  "
-                         + "\n  ".join(conflicts))
-            git("checkout", "--theirs", "--", INDEX)
+                         + "\n  ".join(others))
+            git("checkout", "--theirs", "--", *conflicts)
             tool("scripts/orca_profile_tool.py", "update-index", "--vendor", "Snapmaker")
-            git("add", "--", INDEX)
+            git("add", "--", *conflicts, INDEX)
             git("commit", "--no-edit")
 
     with tempfile.TemporaryDirectory() as folder:

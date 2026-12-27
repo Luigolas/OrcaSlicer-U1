@@ -10,8 +10,9 @@ Import the Snapmaker U1 presets OrcaSlicer does not have from Snapmaker's own pr
     python3 scripts/orca_profile_tool.py check        --vendor Snapmaker
 
 What it does:
-  * Adds presets only. A preset OrcaSlicer already ships is never touched, because the shared U1 presets
-    are tuned upstream as well and several have High Flow values Snapmaker's lack.
+  * A preset OrcaSlicer already ships keeps OrcaSlicer's values, because the shared U1 presets are tuned
+    upstream as well and several have High Flow values Snapmaker's lack. The exception is the bed temperature of
+    the "Generic PLA" ones: OrcaSlicer has one value for every printer, 55 C, and Snapmaker's for the U1 is 65 C.
   * A filament counts as present when OrcaSlicer has a preset of the same product for the same nozzle,
     whatever its suffix: "Snapmaker PLA Matte @U1" covers "Snapmaker PLA Matte @U1 0.4 nozzle".
   * Process presets keep Snapmaker's exact names, so a project saved in Snapmaker Orca finds its preset.
@@ -50,6 +51,10 @@ META = {"description"}
 # The U1's bed stops at 100 C, and a print that asks for more fails with an error (OrcaSlicer #15483).
 BED_LIMIT = 100
 BED_TEMPERATURE = re.compile(r"_plate_temp(_initial_layer)?$")
+
+# The presets OrcaSlicer ships that take Snapmaker's bed temperature, and the plates the U1 has.
+SHARED_BED = re.compile(r"^Generic PLA\b.* @U1 ")
+SHARED_BED_KEYS = [f"{plate}_plate_temp{layer}" for plate in ("hot", "textured") for layer in ("", "_initial_layer")]
 
 # Snapmaker writes a setting as [standard, high flow]. OrcaSlicer names the two in a variant list, once for a
 # filament and once per toolhead for a process.
@@ -159,6 +164,24 @@ def product(name):
     return name.split("@")[0].strip()
 
 
+def follow_bed_temperatures(orca, theirs, dry_run):
+    """Give the shared presets of SHARED_BED Snapmaker's bed temperatures. Returns the names changed."""
+    changed = []
+    for kind, name in sorted(orca.presets):
+        if kind != "filament" or not SHARED_BED.search(name) or (kind, name) not in theirs.presets:
+            continue
+        full, ours = theirs.resolve(kind, name), orca.resolve(kind, name)
+        values = {k: capped(full[k]) for k in SHARED_BED_KEYS if k in full and not equal(capped(full[k]), ours.get(k))}
+        if not values:
+            continue
+        changed.append(name)
+        if not dry_run:
+            path = PROFILES / "Snapmaker" / kind / f"{name}.json"
+            path.write_text(json.dumps({**read_json(path), **values}, indent="\t", ensure_ascii=False) + "\n",
+                            encoding="utf-8")
+    return changed
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--source", required=True, type=Path, help="a clone of Snapmaker/snapmaker-profiles")
@@ -239,6 +262,8 @@ def main():
                                         "version": version, "presets": sorted(written)}, indent=4) + "\n",
                             encoding="utf-8")
 
+    beds = follow_bed_temperatures(orca, theirs, args.dry_run)
+    print(f"{len(beds)} presets of OrcaSlicer {'would take' if args.dry_run else 'took'} Snapmaker's bed temperature")
     print(f"{'would write' if args.dry_run else 'wrote'} {len(written)} presets, "
           f"{len(skipped)} already in OrcaSlicer")
     for name in written:
