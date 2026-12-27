@@ -220,9 +220,6 @@ static bool is_vendor_wanted(const AppConfig::VendorMap &enabled_vendors,
                              const std::set<std::string> &explicitly_allowed,
                              const std::string &vendor_name)
 {
-    // The fork's Snapmaker profiles hold presets that OrcaSlicer's do not, and come with the app.
-    if (vendor_name == "Snapmaker")
-        return false;
     return vendor_name == PresetBundle::ORCA_DEFAULT_BUNDLE
         || vendor_name == PresetBundle::ORCA_FILAMENT_LIBRARY
         || enabled_vendors.find(vendor_name) != enabled_vendors.end()
@@ -661,6 +658,8 @@ void PresetUpdater::priv::sync_resources(std::string http_url, std::map<std::str
 void PresetUpdater::priv::sync_vendor_config(const std::string& vendor_id)
 {
     if (!enabled_config_update) return;
+    // The fork's Snapmaker profiles come with the app and hold presets that OrcaSlicer's online ones lack.
+    if (vendor_id == "Snapmaker") return;
 
     BOOST_LOG_TRIVIAL(info) << "[Orca Updater] checking vendor update for " << vendor_id;
 
