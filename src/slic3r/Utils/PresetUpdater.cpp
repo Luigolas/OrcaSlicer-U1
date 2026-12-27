@@ -220,6 +220,9 @@ static bool is_vendor_wanted(const AppConfig::VendorMap &enabled_vendors,
                              const std::set<std::string> &explicitly_allowed,
                              const std::string &vendor_name)
 {
+    // The fork's Snapmaker profiles hold presets that OrcaSlicer's do not, and come with the app.
+    if (vendor_name == "Snapmaker")
+        return false;
     return vendor_name == PresetBundle::ORCA_DEFAULT_BUNDLE
         || vendor_name == PresetBundle::ORCA_FILAMENT_LIBRARY
         || enabled_vendors.find(vendor_name) != enabled_vendors.end()
