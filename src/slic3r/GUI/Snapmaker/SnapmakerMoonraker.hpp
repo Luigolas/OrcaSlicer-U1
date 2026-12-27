@@ -148,7 +148,7 @@ public:
 
 protected:
     // Internal upload implementations
-#ifdef WIN32
+#ifdef _WIN32
     virtual bool upload_inner_with_resolved_ip(PrintHostUpload upload_data, ProgressFn prorgess_fn, ErrorFn error_fn, InfoFn info_fn, const boost::asio::ip::address& resolved_addr) const;
 #endif
     virtual bool validate_version_text(const boost::optional<std::string> &version_text) const;
@@ -170,7 +170,7 @@ protected:
     std::string make_url_8080(const std::string& path) const;
 
 private:
-#ifdef WIN32
+#ifdef _WIN32
     bool test_with_resolved_ip(wxString& curl_msg) const;
 #endif
 };

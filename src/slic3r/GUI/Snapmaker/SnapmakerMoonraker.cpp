@@ -46,7 +46,7 @@ namespace Slic3r {
 
 namespace {
 
-#ifdef WIN32
+#ifdef _WIN32
 // Helper function to extract host and port from URL
 std::string get_host_from_url(const std::string& url_in)
 {
@@ -181,7 +181,7 @@ std::string substitute_host(const std::string& orig_addr, std::string sub_addr)
     return out;
 #endif
 }
-#endif // WIN32
+#endif // _WIN32
 
 // Helper function to URL encode a string
 std::string escape_string(const std::string& unescaped)
@@ -247,7 +247,7 @@ SnapmakerMoonraker::SnapmakerMoonraker(DynamicPrintConfig* config)
 // Return the name of this print host type
 const char* SnapmakerMoonraker::get_name() const { return "Moonraker"; }
 
-#ifdef WIN32
+#ifdef _WIN32
 bool SnapmakerMoonraker::test_with_resolved_ip(wxString& msg) const
 {
     auto& wcp_loger = GUI::WCP_Logger::getInstance();
@@ -315,7 +315,7 @@ bool SnapmakerMoonraker::test_with_resolved_ip(wxString& msg) const
     wcp_loger.add_log("IP test completed, result: " + std::string(res ? "success" : "failed"), false, "", "SnapmakerMqtt", "info");
     return res;
 }
-#endif // WIN32
+#endif // _WIN32
 
 bool SnapmakerMoonraker::get_machine_info(const std::vector<std::pair<std::string, std::vector<std::string>>>& targets, json& response) {
     auto& wcp_loger = GUI::WCP_Logger::getInstance();
@@ -418,7 +418,7 @@ bool SnapmakerMoonraker::test(wxString& msg) const
             wcp_loger.add_log(name + std::string(": fetched version info successfully: ") + body, false, "", "SnapmakerMqtt", "info");
 
         })
-#ifdef WIN32
+#ifdef _WIN32
         .ssl_revoke_best_effort(m_ssl_revoke_best_effort)
         .on_ip_resolve([&](std::string address) {
             // Workaround for Windows 10/11 mDNS resolve issue, where two mDNS resolves in succession fail.
@@ -426,7 +426,7 @@ bool SnapmakerMoonraker::test(wxString& msg) const
             wcp_loger.add_log("IP resolved successfully: " + address, false, "", "SnapmakerMqtt", "info");
             msg = GUI::from_u8(address);
         })
-#endif // WIN32
+#endif // _WIN32
         .perform_sync();
     
     wcp_loger.add_log("Connection test completed, result: " + std::string((res ? "success" : "failed")), false, "", "SnapmakerMqtt", "info");
@@ -479,7 +479,7 @@ bool SnapmakerMoonraker::upload(PrintHostUpload upload_data, ProgressFn prorgess
         }
     }
 
-#ifndef WIN32    
+#ifndef _WIN32    
     wcp_loger.add_log("Uploading via hostname (non-Windows)", false, "", "SnapmakerMqtt", "info");
     return upload_inner_with_host(std::move(upload_data), prorgess_fn, error_fn, info_fn);
 #else    
@@ -559,10 +559,10 @@ bool SnapmakerMoonraker::upload(PrintHostUpload upload_data, ProgressFn prorgess
         }
     }
     return false;
-#endif // WIN32
+#endif // _WIN32
 }
 
-#ifdef WIN32
+#ifdef _WIN32
 // Upload file using resolved IP address
 bool SnapmakerMoonraker::upload_inner_with_resolved_ip(PrintHostUpload upload_data, ProgressFn prorgess_fn, ErrorFn error_fn, InfoFn info_fn, const boost::asio::ip::address& resolved_addr) const
 {
@@ -639,7 +639,7 @@ bool SnapmakerMoonraker::upload_inner_with_resolved_ip(PrintHostUpload upload_da
                         result = false;
                     }
                 })
-#ifdef WIN32
+#ifdef _WIN32
                 .ssl_revoke_best_effort(m_ssl_revoke_best_effort)
 #endif
                 .perform_sync();
@@ -658,7 +658,7 @@ bool SnapmakerMoonraker::upload_inner_with_resolved_ip(PrintHostUpload upload_da
     wcp_loger.add_log("IP address upload completed, result: " + std::string((result ? "success" : "failed")), false, "", "SnapmakerMqtt", "info");
     return result;
 }
-#endif // WIN32
+#endif // _WIN32
 
 // Upload file using hostname
 bool SnapmakerMoonraker::upload_inner_with_host(PrintHostUpload upload_data, ProgressFn prorgess_fn, ErrorFn error_fn, InfoFn info_fn) const
@@ -672,7 +672,7 @@ bool SnapmakerMoonraker::upload_inner_with_host(PrintHostUpload upload_data, Pro
     std::string url;
     bool        res = true;
 
-#ifdef WIN32
+#ifdef _WIN32
     // Workaround for Windows 10/11 mDNS resolve issue, where two mDNS resolves in succession fail.
     if (m_host.find("https://") == 0 || test_msg_or_host_ip.empty() || !GUI::get_app_config()->get_bool("allow_ip_resolve"))
 #endif // _WIN32
@@ -682,7 +682,7 @@ bool SnapmakerMoonraker::upload_inner_with_host(PrintHostUpload upload_data, Pro
         wcp_loger.add_log("Using HTTPS or IP resolve disabled, uploading via hostname directly", false, "", "SnapmakerMqtt", "info");
         url = make_url("server/files/upload");
     }
-#ifdef WIN32
+#ifdef _WIN32
     else {
         // Workaround for Windows 10/11 mDNS resolve issue, where two mDNS resolves in succession fail.
         // Curl uses easy_getinfo to get ip address of last successful transaction.
@@ -701,7 +701,7 @@ bool SnapmakerMoonraker::upload_inner_with_host(PrintHostUpload upload_data, Pro
     wcp_loger.add_log(name + std::string(": uploading file ") + upload_data.source_path.string() + " to " + url + ", filename: " + upload_filename.string() + ", path: " + upload_parent_path.string() + ", print: " + (upload_data.post_action == PrintHostPostUploadAction::StartPrint ? "yes" : "no"), false, "", "SnapmakerMqtt", "info");
     auto http = Http::post(std::move(url));
 
-#ifdef WIN32
+#ifdef _WIN32
     // "Host" header is necessary here. In the workaround above (two mDNS..) we have got IP address from test connection and subsituted it
     // into "url" variable. And when creating Http object above, libcurl automatically includes "Host" header from address it got. Thus "Host"
     // is set to the resolved IP instead of host filled by user. We need to change it back. Not changing the host would work on the most cases
@@ -750,7 +750,7 @@ bool SnapmakerMoonraker::upload_inner_with_host(PrintHostUpload upload_data, Pro
                         res = false;
                     }
                 })
-#ifdef WIN32
+#ifdef _WIN32
                 .ssl_revoke_best_effort(m_ssl_revoke_best_effort)
 #endif
                 .perform_sync();
@@ -763,7 +763,7 @@ bool SnapmakerMoonraker::upload_inner_with_host(PrintHostUpload upload_data, Pro
                 res = false;
             }
         })
-#ifdef WIN32
+#ifdef _WIN32
         .ssl_revoke_best_effort(m_ssl_revoke_best_effort)
 #endif
         .perform_sync();

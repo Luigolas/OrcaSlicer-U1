@@ -24,6 +24,7 @@
 #include <boost/lexical_cast.hpp>
 #include <boost/log/trivial.hpp>
 #include <boost/nowide/convert.hpp>
+#include <boost/nowide/fstream.hpp>
 #include <boost/property_tree/ptree.hpp>
 #include <boost/property_tree/json_parser.hpp>
 #include <boost/asio/ip/host_name.hpp>
@@ -231,7 +232,7 @@ std::vector<std::string> load_thumbnails(const std::string& file, size_t image_c
     ifs.clear();
     ifs.seekg(0);
 
-    return std::move(res);
+    return res;
 }
 
 // Util

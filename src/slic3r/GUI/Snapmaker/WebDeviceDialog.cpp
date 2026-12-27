@@ -5,6 +5,7 @@
 #include "slic3r/GUI/GUI_App.hpp"
 #include "slic3r/GUI/MainFrame.hpp"
 #include "SSWCP.hpp"
+#include <boost/format.hpp>
 #include <wx/sizer.h>
 #include <slic3r/GUI/Widgets/WebView.hpp>
 

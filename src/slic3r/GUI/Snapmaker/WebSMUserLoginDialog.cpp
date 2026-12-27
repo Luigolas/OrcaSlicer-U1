@@ -416,31 +416,6 @@ void SMUserLogin::RunScript(const wxString &javascript)
 
     WebView::RunScript(m_browser, javascript);
 }
-#if wxUSE_WEBVIEW_IE
-void SMUserLogin::OnRunScriptObjectWithEmulationLevel(wxCommandEvent &WXUNUSED(evt))
-{
-    wxWebViewIE::MSWSetModernEmulationLevel();
-    RunScript("function f(){var person = new Object();person.name = 'Foo'; \
-    person.lastName = 'Bar';return person;}f();");
-    wxWebViewIE::MSWSetModernEmulationLevel(false);
-}
-
-void SMUserLogin::OnRunScriptDateWithEmulationLevel(wxCommandEvent &WXUNUSED(evt))
-{
-    wxWebViewIE::MSWSetModernEmulationLevel();
-    RunScript("function f(){var d = new Date('10/08/2017 21:30:40'); \
-    var tzoffset = d.getTimezoneOffset() * 60000; return \
-    new Date(d.getTime() - tzoffset);}f();");
-    wxWebViewIE::MSWSetModernEmulationLevel(false);
-}
-
-void SMUserLogin::OnRunScriptArrayWithEmulationLevel(wxCommandEvent &WXUNUSED(evt))
-{
-    wxWebViewIE::MSWSetModernEmulationLevel();
-    RunScript("function f(){ return [\"foo\", \"bar\"]; }f();");
-    wxWebViewIE::MSWSetModernEmulationLevel(false);
-}
-#endif
 
 /**
  * Callback invoked when a loading error occurs

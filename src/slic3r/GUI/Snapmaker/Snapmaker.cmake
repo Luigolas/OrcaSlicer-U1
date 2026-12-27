@@ -36,7 +36,8 @@ target_sources(libslic3r_gui PRIVATE
 )
 
 # Ported from Snapmaker Orca, kept close to its original so later versions of it can be compared.
-if (NOT MSVC)
+# OrcaSlicer builds with warnings as errors where the compiler is Clang or GCC, clang-cl on Windows included.
+if (NOT MSVC OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
     set_source_files_properties(
         ${_snapmaker_dir}/DownloadManager.cpp
         ${_snapmaker_dir}/FileDecrypt.cpp
