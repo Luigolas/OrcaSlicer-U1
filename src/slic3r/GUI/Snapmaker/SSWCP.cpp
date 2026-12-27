@@ -1757,7 +1757,7 @@ void SSWCP_MachineFind_Instance::sw_StartMachineFind()
                                      .set_timeout(last_time >= 0.0 ? last_time/1000 : 20)
                                      .on_reply([weak_self, unique_key](BonjourReply&& reply) {
                                          // Check if application is still alive before processing
-                                         if (!!wxGetApp().is_closing()) {
+                                         if (wxGetApp().is_closing()) {
                                              return;
                                          }
 
@@ -1767,7 +1767,7 @@ void SSWCP_MachineFind_Instance::sw_StartMachineFind()
                                          }
 
                                          // Double check application is still alive after locking
-                                         if (!!wxGetApp().is_closing()) {
+                                         if (wxGetApp().is_closing()) {
                                              return;
                                          }
 
@@ -1845,7 +1845,7 @@ void SSWCP_MachineFind_Instance::sw_StartMachineFind()
                                          }
 
                                          // Final check before adding to list
-                                         if (!!wxGetApp().is_closing() || !self || self->is_stop()) {
+                                         if (wxGetApp().is_closing() || !self || self->is_stop()) {
                                              return;
                                          }
 
@@ -1861,14 +1861,14 @@ void SSWCP_MachineFind_Instance::sw_StartMachineFind()
                                      })
                                      .on_complete([weak_self]() {
                                          // Check if application is still alive before scheduling callback
-                                         if (!!wxGetApp().is_closing()) {
+                                         if (wxGetApp().is_closing()) {
                                              return;
                                          }
 
                                          {
                                              wxGetApp().CallAfter([weak_self]() {
                                                  // Check again inside the callback
-                                                 if (!!wxGetApp().is_closing()) {
+                                                 if (wxGetApp().is_closing()) {
                                                      return;
                                                  }
 
