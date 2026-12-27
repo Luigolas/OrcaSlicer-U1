@@ -27,6 +27,9 @@
 #include "slic3r/GUI/LazyPage.hpp"
 #include "slic3r/GUI/Monitor.hpp"
 #include "slic3r/GUI/PrinterWebView.hpp"
+#include "slic3r/GUI/format.hpp"
+#include "slic3r/GUI/Snapmaker/SnapmakerApp.hpp"
+#include "slic3r/GUI/Snapmaker/SnapmakerDevicePanel.hpp"
 #include "slic3r/GUI/MultiMachinePage.hpp"
 #include "slic3r/GUI/CalibrationPanel.hpp"
 #include "slic3r/GUI/ReleaseNote.hpp"
@@ -1725,6 +1728,8 @@ void MainFrame::init_tabpanel() {
         return view;
     });
     m_lazy_pages.push_back(m_printer_view_page);
+    m_snapmaker_page = new LazyPage<SnapmakerDevicePanel>(m_tabpanel, "monitor_snapmaker", 50);
+    m_lazy_pages.push_back(m_snapmaker_page);
     Bind(EVT_LOAD_PRINTER_URL, [this](LoadPrinterViewEvent &evt) {
         set_printer_url(evt.GetString(), evt.GetAPIkey());
     });
@@ -1764,8 +1769,46 @@ void MainFrame::init_tabpanel() {
     }
 }
 
+bool MainFrame::show_snapmaker_device()
+{
+    const auto remove_page = [this](wxWindow* page) {
+        const int idx = m_tabpanel->FindPage(page);
+        if (idx == wxNOT_FOUND)
+            return;
+        page->Show(false);
+        m_tabpanel->RemovePage(idx);
+    };
+
+    const bool wanted = SnapmakerApp::handles_printer(
+        wxGetApp().preset_bundle->printers.get_edited_preset().config.opt_string("printer_model"));
+    if (!wanted) {
+        remove_page(m_snapmaker_page);
+        return false;
+    }
+    if (!m_snapmaker_page->in_book()) {
+        remove_page(m_calibration_page);
+        remove_page(m_multi_machine_page);
+        remove_page(m_monitor_page);
+        remove_page(m_printer_view_page);
+        m_snapmaker_page->Show(false);
+        m_tabpanel->InsertPage(m_tabpanel->PositionAfter({TAB_ID_PREVIEW}), TAB_ID_MONITOR, m_snapmaker_page, _L("Device"),
+                               "tab_monitor_active");
+#ifdef _MSW_DARK_MODE
+        wxGetApp().UpdateDarkUIWin(this);
+#endif // _MSW_DARK_MODE
+        m_plugin_pages->relayout();
+        if (m_prebuild_started)
+            m_idle.start();
+    }
+    fit_tab_labels();
+    return true;
+}
+
 // SoftFever
 void MainFrame::show_device(bool should_use_native) {
+    if (show_snapmaker_device())
+        return;
+
     auto idx = -1;
 
     const bool use_printer_agents = wxGetApp().app_config->get_bool("use_printer_agents");
@@ -2214,6 +2257,10 @@ bool MainFrame::can_send_gcode() const
     if (m_plater && !m_plater->model().objects.empty())
     {
         auto cfg = wxGetApp().preset_bundle->printers.get_edited_preset().config;
+
+        // Snapmaker's page asks which printer to send to.
+        if (SnapmakerApp::handles_printer(cfg.opt_string("printer_model")))
+            return true;
 
         const auto *print_host_opt = cfg.option<ConfigOptionString>("print_host");
         if (! print_host_opt) return false;
@@ -3112,6 +3159,17 @@ wxMenu* MainFrame::generate_help_menu()
         [](wxCommandEvent&) { wxGetApp().keyboard_shortcuts(ShortcutContext::Global); });
     // Show Beginner's Tutorial
     append_menu_item(helpMenu, wxID_ANY, _L("Setup Wizard"), _L("Setup Wizard"), [](wxCommandEvent &) {wxGetApp().ShowUserGuide();});
+    append_menu_item(helpMenu, wxID_ANY, _L("Snapmaker Account") + dots, _L("Sign in to or out of your Snapmaker account"), [](wxCommandEvent&) {
+        SnapmakerApp& snapmaker = SnapmakerApp::get();
+        if (!snapmaker.user()->is_user_login()) {
+            snapmaker.request_login();
+            return;
+        }
+        MessageDialog dialog(nullptr, format_wxstr(_L("You are signed in to Snapmaker as %1%. Sign out?"), snapmaker.user()->get_user_name()),
+                             _L("Snapmaker Account"), wxYES_NO | wxICON_QUESTION);
+        if (dialog.ShowModal() == wxID_YES)
+            snapmaker.request_logout();
+    });
 
     helpMenu->AppendSeparator();
 

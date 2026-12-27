@@ -1,4 +1,6 @@
 #include "Plater.hpp"
+#include "Snapmaker/SnapmakerApp.hpp"
+#include "Snapmaker/WebPreprintDialog.hpp"
 #include "LazyPage.hpp"
 #include "../Utils/NetworkAgent.hpp"
 #include "IPrinterAgent.hpp"
@@ -3957,6 +3959,8 @@ void Sidebar::update_all_preset_comboboxes(bool update_filament_combos)
         // print dropdown) instead of "Export G-code file".
         auto print_btn_type = cfg.opt_bool("use_3mf") ? MainFrame::PrintSelectType::eExportSlicedFile
                                                       : MainFrame::PrintSelectType::eExportGcode;
+        if (SnapmakerApp::handles_printer(cfg.opt_string("printer_model")))
+            print_btn_type = MainFrame::PrintSelectType::eSendGcode;
         wxString url = from_u8(PrintHost::get_print_host_webui(&cfg));
         wxString apikey;
         if(url.empty())
@@ -14919,6 +14923,9 @@ void Plater::priv::on_action_print_plate(SimpleEvent&)
         BOOST_LOG_TRIVIAL(debug) << __FUNCTION__ << ":received print plate event\n" ;
     }
 
+    if (q != nullptr && q->print_with_snapmaker_page())
+        return;
+
     PresetBundle& preset_bundle = *wxGetApp().preset_bundle;
     if (preset_bundle.use_bbl_network() || wxGetApp().app_config->get_bool("use_printer_agents")) {
         open_machine_select_dialog(partplate_list.get_curr_plate_index());
@@ -22458,8 +22465,41 @@ void Plater::reslice_SLA_until_step(SLAPrintObjectStep step, const ModelObject &
     // and let the background processing start.
     this->p->restart_background_process(state | priv::UPDATE_BACKGROUND_PROCESS_FORCE_RESTART);
 }
+bool Plater::print_with_snapmaker_page()
+{
+    if (!SnapmakerApp::handles_printer(wxGetApp().preset_bundle->printers.get_edited_preset().config.opt_string("printer_model")))
+        return false;
+    if (p->model.objects.empty())
+        return true;
+
+    fs::path file_name;
+    try {
+        // The placeholders of the file name need the current configuration.
+        if (p->update_restart_background_process(false, false) & priv::UPDATE_BACKGROUND_PROCESS_INVALID)
+            return true;
+        file_name = p->background_process.output_filepath_for_project(into_path(p->get_project_filename(".3mf")));
+    } catch (const Slic3r::PlaceholderParserError& ex) {
+        show_error(this, ex.what(), true);
+        return true;
+    } catch (const std::exception& ex) {
+        show_error(this, ex.what(), false);
+        return true;
+    }
+
+    WebPreprintDialog dialog;
+    dialog.set_gcode_file_name(get_partplate_list().get_curr_plate()->get_tmp_gcode_path());
+    dialog.set_display_file_name(file_name.filename().string());
+    dialog.run();
+    if (dialog.is_finish())
+        wxGetApp().mainframe->select_tab(wxString(TAB_ID_MONITOR));
+    return true;
+}
+
 void Plater::send_gcode_legacy(int plate_idx, Export3mfProgressFn proFn)
 {
+    if (print_with_snapmaker_page())
+        return;
+
     // if physical_printer is selected, send gcode for this printer
     // DynamicPrintConfig* physical_printer_config = wxGetApp().preset_bundle->physical_printers.get_selected_printer_config();
     DynamicPrintConfig* physical_printer_config = &Slic3r::GUI::wxGetApp().preset_bundle->printers.get_edited_preset().config;

@@ -7,6 +7,7 @@
 #include "libslic3r/Platform.hpp"
 #include <future>
 #include "GUI_App.hpp"
+#include "Snapmaker/SnapmakerApp.hpp"
 #ifdef __APPLE__
 #include "MacUpdater.hpp"
 #endif
@@ -1268,6 +1269,8 @@ bool GUI_App::is_glsl_version_greater_or_equal_to(unsigned int major, unsigned i
 void GUI_App::shutdown()
 {
     BOOST_LOG_TRIVIAL(info) << "GUI_App::shutdown enter";
+
+    SnapmakerApp::get().stop();
 
 	if (m_removable_drive_manager) {
 		removable_drive_manager()->shutdown();
@@ -2742,7 +2745,7 @@ void GUI_App::init_webview_runtime()
 void GUI_App::init_app_config()
 {
 	// Profiles for the alpha are stored into the PrusaSlicer-alpha directory to not mix with the current release.
-    SetAppName(SLIC3R_APP_KEY);
+    SetAppName(SLIC3R_APP_DATA_KEY);
 //	SetAppName(SLIC3R_APP_KEY "-alpha");
 //  SetAppName(SLIC3R_APP_KEY "-beta");
 //	SetAppDisplayName(SLIC3R_APP_NAME);
@@ -6706,6 +6709,13 @@ void maybe_attach_updater_signature(Http& http, const std::string& canonical_que
 
 void GUI_App::check_new_version_sf(int by_user)
 {
+    // OrcaSlicer's update would replace this fork, so its builds are not offered.
+    if (SnapmakerApp::REPLACES_ORCA_UPDATES) {
+        if (by_user != 0)
+            wxLaunchDefaultBrowser(SnapmakerApp::RELEASES_URL);
+        return;
+    }
+
 #ifdef __APPLE__
     // Sparkle runs the check and the install on macOS. The automatic call only schedules
     // its checks; Help > Check for Updates and a channel change check now.

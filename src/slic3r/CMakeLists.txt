@@ -945,6 +945,36 @@ set(SLIC3R_GUI_SOURCES
     Utils/OrcaPrinterAgent.hpp
     Utils/QidiPrinterAgent.cpp
     Utils/QidiPrinterAgent.hpp
+    GUI/Snapmaker/DownloadManager.cpp
+    GUI/Snapmaker/DownloadManager.hpp
+    GUI/Snapmaker/FileDecrypt.cpp
+    GUI/Snapmaker/FileDecrypt.hpp
+    GUI/Snapmaker/MqttClient.cpp
+    GUI/Snapmaker/MqttClient.hpp
+    GUI/Snapmaker/PageServer.cpp
+    GUI/Snapmaker/PageServer.hpp
+    GUI/Snapmaker/SSWCP.cpp
+    GUI/Snapmaker/SSWCP.hpp
+    GUI/Snapmaker/SSWCPProtocol.cpp
+    GUI/Snapmaker/SSWCPProtocol.hpp
+    GUI/Snapmaker/SnapmakerApp.cpp
+    GUI/Snapmaker/SnapmakerApp.hpp
+    GUI/Snapmaker/SnapmakerDevicePanel.cpp
+    GUI/Snapmaker/SnapmakerDevicePanel.hpp
+    GUI/Snapmaker/SnapmakerHost.hpp
+    GUI/Snapmaker/SnapmakerMoonraker.cpp
+    GUI/Snapmaker/SnapmakerMoonraker.hpp
+    GUI/Snapmaker/TimeSyncManager.cpp
+    GUI/Snapmaker/TimeSyncManager.hpp
+    GUI/Snapmaker/TimelapseDownloadPopup.cpp
+    GUI/Snapmaker/TimelapseDownloadPopup.hpp
+    GUI/Snapmaker/TimeoutMap.hpp
+    GUI/Snapmaker/WebDeviceDialog.cpp
+    GUI/Snapmaker/WebDeviceDialog.hpp
+    GUI/Snapmaker/WebPreprintDialog.cpp
+    GUI/Snapmaker/WebPreprintDialog.hpp
+    GUI/Snapmaker/WebSMUserLoginDialog.cpp
+    GUI/Snapmaker/WebSMUserLoginDialog.hpp
     Utils/SnapmakerPrinterAgent.cpp
     Utils/SnapmakerPrinterAgent.hpp
     Utils/SnapmakerU1Slots.cpp
@@ -1127,6 +1157,17 @@ source_group(TREE ${CMAKE_CURRENT_SOURCE_DIR} FILES ${SLIC3R_GUI_SOURCES})
 
 encoding_check(libslic3r_gui)
 
+# Ported from Snapmaker Orca, kept close to its original so later versions of it can be compared.
+if (NOT MSVC)
+    set_source_files_properties(
+        GUI/Snapmaker/DownloadManager.cpp GUI/Snapmaker/FileDecrypt.cpp
+        GUI/Snapmaker/MqttClient.cpp GUI/Snapmaker/SSWCP.cpp GUI/Snapmaker/SSWCPProtocol.cpp
+        GUI/Snapmaker/SnapmakerMoonraker.cpp GUI/Snapmaker/TimeSyncManager.cpp GUI/Snapmaker/TimelapseDownloadPopup.cpp
+        GUI/Snapmaker/WebDeviceDialog.cpp GUI/Snapmaker/WebPreprintDialog.cpp GUI/Snapmaker/WebSMUserLoginDialog.cpp
+        GUI/Snapmaker/SnapmakerApp.cpp GUI/Snapmaker/SnapmakerDevicePanel.cpp
+        PROPERTIES COMPILE_OPTIONS "-Wno-error")
+endif ()
+
 # Only BuildCommit.cpp includes the generated header, plus BaseException.cpp on
 # Windows. Both build into libslic3r_gui, so the header only has to exist before
 # that target builds.
@@ -1147,6 +1188,8 @@ else()
 endif()
 
 target_link_libraries(libslic3r_gui libslic3r libslic3r_automation cereal::cereal imgui imguizmo libvgcode md4c-html glad ${_opengl_link_lib} hidapi mdns ${wxWidgets_LIBRARIES} glfw libcurl OpenSSL::SSL OpenSSL::Crypto LibDataChannel::LibDataChannel noise::noise pybind11::embed)
+# MQTT client of Snapmaker's printer connection
+target_link_libraries(libslic3r_gui paho-mqttpp3-static)
 target_include_directories(libslic3r_gui SYSTEM PRIVATE ${ASYNC_MQTT_INCLUDE_DIR})
 
 # MCP recordings encode their frames with libjpeg directly. libslic3r links it privately, and imported

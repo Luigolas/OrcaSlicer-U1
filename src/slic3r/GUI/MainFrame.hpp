@@ -88,6 +88,7 @@ class MultiMachinePage;
 class ProjectPanel;
 class CalibrationPanel;
 class PrinterWebView;
+class SnapmakerDevicePanel;
 class FilamentGroupPopup;
 class PA_Calibration_Dlg;
 class FlowRateCalibrationDialog;
@@ -543,6 +544,8 @@ public:
 
     //SoftFever
     void show_device(bool should_use_native);
+    // Puts Snapmaker's page in the Device tab, or takes it out. Returns whether the selected printer has it.
+    bool show_snapmaker_device();
     void fit_tab_labels(); // ORCA
     bool update_filament_group_btn(bool allowed); // ORCA: shows the button on printers that use filament grouping; true if it changed
     // True while either of the two tabs backed by m_plater is selected.
@@ -585,6 +588,8 @@ public:
     LazyPage<CalibrationPanel>* m_calibration_page{ nullptr };
     LazyPage<WebViewPanel>* m_home_page { nullptr };
     LazyPage<PrinterWebView>* m_printer_view_page{nullptr};
+    // The Device tab of a printer Snapmaker's own page handles, in place of the two above.
+    LazyPage<SnapmakerDevicePanel>* m_snapmaker_page{nullptr};
     std::unique_ptr<PluginPages> m_plugin_pages;
     wxLogWindow*          m_log_window { nullptr };
     // BBS
