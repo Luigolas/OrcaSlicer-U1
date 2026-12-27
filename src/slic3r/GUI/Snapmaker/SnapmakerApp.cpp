@@ -8,10 +8,12 @@
 #include <string>
 
 #include <boost/algorithm/string/predicate.hpp>
+#include <boost/filesystem/operations.hpp>
 #include <boost/filesystem/path.hpp>
 #include <boost/log/trivial.hpp>
 #include <boost/regex.hpp>
 #include <boost/nowide/fstream.hpp>
+#include <boost/system/error_code.hpp>
 #include <wx/event.h>
 #include <wx/webview.h>
 
@@ -483,6 +485,9 @@ void SnapmakerApp::store_devices()
         devices.push_back(entry.second);
     boost::nowide::ofstream out(devices_path().string(), std::ios::trunc);
     out << nlohmann::json(devices).dump(4);
+    // A printer paired on the local network is saved with its password.
+    boost::system::error_code ec;
+    boost::filesystem::permissions(devices_path(), boost::filesystem::owner_read | boost::filesystem::owner_write, ec);
     if (!out)
         BOOST_LOG_TRIVIAL(error) << "Snapmaker: the list of printers could not be saved";
 }

@@ -12,7 +12,8 @@ OrcaSlicer and adds a small set of U1 changes, so it can follow OrcaSlicer.
   toolhead mapping, and signing in to a Snapmaker account. They are Snapmaker's web interface and the code behind it,
   from Snapmaker Orca 2.4.0, in `src/slic3r/GUI/Snapmaker` and `resources/web/flutter_web`.
 - **Filament sync:** reads empty toolheads, the nozzle size and the flow type of each toolhead, and keeps the
-  toolhead order. By James Norman (norjms).
+  toolhead order. By James Norman (norjms). Connecting on the Device tab is enough: the printer is found on the
+  local network by its serial number.
 - **Tool changes:** the options `tool_change_temprature_wait` and `delta_temperature` (Preheat delta temperature),
   and Snapmaker's 2026-12-04 machine G-code.
 - **Presets:** the U1 process and filament presets OrcaSlicer lacks, under Snapmaker's names, so a project saved in
