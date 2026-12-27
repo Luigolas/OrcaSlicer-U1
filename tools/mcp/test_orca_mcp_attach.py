@@ -85,13 +85,13 @@ def check_default_datadir():
     home = scratch("orca-attach-home-")
     no_portable = binary_in(scratch("orca-attach-installed-"))
     if sys.platform == "win32":
-        cases = [({"APPDATA": home}, os.path.join(home, "OrcaSlicer"))]
+        cases = [({"APPDATA": home}, os.path.join(home, "OrcaSlicer-U1"))]
     elif sys.platform == "darwin":
-        cases = [({"HOME": home}, os.path.join(home, "Library", "Application Support", "OrcaSlicer"))]
+        cases = [({"HOME": home}, os.path.join(home, "Library", "Application Support", "OrcaSlicer-U1"))]
     else:
         xdg = os.path.join(home, "xdg")
-        cases = [({"XDG_CONFIG_HOME": xdg, "HOME": home}, os.path.join(xdg, "OrcaSlicer")),
-                 ({"XDG_CONFIG_HOME": "", "HOME": home}, os.path.join(home, ".config", "OrcaSlicer"))]
+        cases = [({"XDG_CONFIG_HOME": xdg, "HOME": home}, os.path.join(xdg, "OrcaSlicer-U1")),
+                 ({"XDG_CONFIG_HOME": "", "HOME": home}, os.path.join(home, ".config", "OrcaSlicer-U1"))]
     for env, expected in cases:
         with mock.patch.dict(os.environ, env):
             for exe in (None, no_portable):
