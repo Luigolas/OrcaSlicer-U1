@@ -7061,8 +7061,6 @@ void SSWCP_MqttAgent_Instance::sw_mqtt_set_engine()
                                 });
                                 wxGetApp().CallAfter([]() {
                                     wxGetApp().app_config->set("use_new_connect", "false");
-                                    auto p_config = &(wxGetApp().preset_bundle->printers.get_edited_preset().config);
-                                    p_config->set("print_host", "");
 
                                     std::shared_ptr<SnapmakerHost> ptr = nullptr;
                                     SnapmakerApp::get().get_connect_host(ptr);
@@ -7163,6 +7161,7 @@ void SSWCP_MqttAgent_Instance::sw_mqtt_set_engine()
                                     info.port     = auth_info["port"];
                                     info.clientId = auth_info["clientId"];
                                     SnapmakerApp::get().save_device_info(info);
+                                    SnapmakerApp::get().select_for_filament_sync(info.sn);
                                 }
 
                                 devices = SnapmakerApp::get().get_devices();

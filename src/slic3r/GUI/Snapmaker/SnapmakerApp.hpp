@@ -142,6 +142,11 @@ public:
     void                           remove_device_info(const std::string& dev_id);
     void                           clear_device_info();
 
+    // Selects the printer connected on Snapmaker's page for OrcaSlicer's filament sync, unless the preset names an
+    // address itself. The sync reads the printer over the local network, whose address a connection through
+    // Snapmaker's cloud does not have, so the printer is looked up there by its serial number.
+    void select_for_filament_sync(const std::string& serial_number);
+
     // Puts Snapmaker's page in the Device tab if the selected printer has one.
     void show_device_page(bool reload);
 
@@ -180,6 +185,7 @@ private:
     void restore_login();
     void silent_login();
     void send_account_to_home();
+    void select_local_machine(const std::string& ip);
     void open_login(bool visible);
     void drop_hidden_login();
     void stop_silent_refresh();

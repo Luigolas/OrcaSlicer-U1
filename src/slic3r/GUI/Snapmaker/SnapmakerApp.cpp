@@ -1,8 +1,10 @@
 #include "SnapmakerApp.hpp"
 
 #include <algorithm>
+#include <atomic>
 #include <exception>
 #include <fstream>
+#include <memory>
 #include <string>
 
 #include <boost/algorithm/string/predicate.hpp>
@@ -20,11 +22,16 @@
 #include "libslic3r/AppConfig.hpp"
 #include "libslic3r/PresetBundle.hpp"
 #include "libslic3r/Utils.hpp"
+#include "slic3r/GUI/DeviceCore/DevManager.h"
+#include "slic3r/GUI/DeviceManager.hpp"
 #include "slic3r/GUI/GUI.hpp"
 #include "slic3r/GUI/GUI_App.hpp"
 #include "slic3r/GUI/MainFrame.hpp"
+#include "slic3r/GUI/Monitor.hpp"
 #include "slic3r/GUI/Plater.hpp"
+#include "slic3r/Utils/Bonjour.hpp"
 #include "slic3r/Utils/Http.hpp"
+#include "slic3r/Utils/NetworkAgentFactory.hpp"
 
 namespace Slic3r { namespace GUI {
 
@@ -372,6 +379,60 @@ void SnapmakerApp::set_connect_host(const std::shared_ptr<SnapmakerHost>& host)
 {
     std::lock_guard<std::mutex> lock(m_host_mutex);
     m_host = host;
+}
+
+void SnapmakerApp::select_for_filament_sync(const std::string& serial_number)
+{
+    if (serial_number.empty())
+        return;
+    // The lookup keeps itself alive until it ends.
+    Bonjour("snapmaker")
+        .set_txt_keys({"sn"})
+        .set_retries(3)
+        .set_timeout(5)
+        .on_reply([serial_number, found = std::make_shared<std::atomic_bool>(false)](BonjourReply&& reply) {
+            const auto sn = reply.txt_data.find("sn");
+            if (wxGetApp().is_closing() || sn == reply.txt_data.end() || sn->second != serial_number || !reply.ip.is_v4() || found->exchange(true))
+                return;
+            wxGetApp().CallAfter([serial_number, ip = reply.ip.to_string()] {
+                DeviceInfo info;
+                if (get().get_device_info(serial_number, info) && info.connected)
+                    get().select_local_machine(ip);
+            });
+        })
+        .lookup();
+}
+
+void SnapmakerApp::select_local_machine(const std::string& ip)
+{
+    PresetBundle*  bundle  = wxGetApp().preset_bundle;
+    DeviceManager* manager = wxGetApp().getDeviceManager();
+    if (bundle == nullptr || manager == nullptr)
+        return;
+    Preset&           preset = bundle->printers.get_edited_preset();
+    const std::string model  = preset.config.opt_string("printer_model");
+    if (!handles_printer(model) || !preset.config.opt_string("print_host").empty() ||
+        preset.config.opt_string("printer_agent") != SNAPMAKER_PRINTER_AGENT_ID)
+        return;
+
+    // Moonraker's port: the page connects to the printer's MQTT one.
+    std::string    dev_id  = MachineObject::dev_id_from_address(ip, "7125");
+    MachineObject* machine = manager->find_local_machine_for_host(SNAPMAKER_PRINTER_AGENT_ID, dev_id);
+    if (machine == nullptr || DeviceManager::local_machine_needs_rebind(*machine, SNAPMAKER_PRINTER_AGENT_ID)) {
+        const std::string model_id = preset.get_printer_type(bundle);
+        BBLocalMachine    local;
+        local.dev_id       = dev_id;
+        local.dev_ip       = dev_id;
+        local.dev_name     = dev_id;
+        local.printer_type = model_id.empty() ? model : model_id;
+        // The access code GUI_App::select_machine() gives a printer that has none.
+        if (manager->insert_local_device(local, "lan", "free", "", "88888888") == nullptr) {
+            BOOST_LOG_TRIVIAL(error) << "Snapmaker: the printer could not be selected for the filament sync";
+            return;
+        }
+    }
+    if (manager->set_selected_machine(dev_id))
+        MonitorPanel::on_machine_selected(manager->get_selected_machine());
 }
 
 bool SnapmakerApp::disconnect_current_machine(bool reload_printer_view)
