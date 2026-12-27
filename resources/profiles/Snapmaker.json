@@ -487,12 +487,20 @@
 			"sub_path": "process/0.08 High Quality @Snapmaker U1 (0.4 nozzle).json"
 		},
 		{
+			"name": "0.08mm Standard @Snapmaker U1 (0.4 nozzle)",
+			"sub_path": "process/0.08mm Standard @Snapmaker U1 (0.4 nozzle).json"
+		},
+		{
 			"name": "0.08 High Quality @Snapmaker U1 (0.2 nozzle)",
 			"sub_path": "process/0.08 High Quality @Snapmaker U1 (0.2 nozzle).json"
 		},
 		{
 			"name": "0.08 Standard @Snapmaker U1 (0.2 nozzle)",
 			"sub_path": "process/0.08 Standard @Snapmaker U1 (0.2 nozzle).json"
+		},
+		{
+			"name": "0.08mm High Quality @Snapmaker U1 (0.2 nozzle)",
+			"sub_path": "process/0.08mm High Quality @Snapmaker U1 (0.2 nozzle).json"
 		},
 		{
 			"name": "0.10 High Quality @Snapmaker U1 (0.2 nozzle)",
@@ -503,6 +511,14 @@
 			"sub_path": "process/0.10 Standard @Snapmaker U1 (0.2 nozzle).json"
 		},
 		{
+			"name": "0.10mm High Quality @Snapmaker U1 (0.2 nozzle)",
+			"sub_path": "process/0.10mm High Quality @Snapmaker U1 (0.2 nozzle).json"
+		},
+		{
+			"name": "0.10mm Color Mixing @Snapmaker U1 (0.4 nozzle)",
+			"sub_path": "process/0.10mm Color Mixing @Snapmaker U1 (0.4 nozzle).json"
+		},
+		{
 			"name": "0.12 Fine @Snapmaker U1 (0.4 nozzle)",
 			"sub_path": "process/0.12 Fine @Snapmaker U1 (0.4 nozzle).json"
 		},
@@ -511,8 +527,16 @@
 			"sub_path": "process/0.12 High Quality @Snapmaker U1 (0.4 nozzle).json"
 		},
 		{
+			"name": "0.12mm Standard @Snapmaker U1 (0.4 nozzle)",
+			"sub_path": "process/0.12mm Standard @Snapmaker U1 (0.4 nozzle).json"
+		},
+		{
 			"name": "0.12 Standard @Snapmaker U1 (0.2 nozzle)",
 			"sub_path": "process/0.12 Standard @Snapmaker U1 (0.2 nozzle).json"
+		},
+		{
+			"name": "0.12mm Standard @Snapmaker U1 (0.2 nozzle)",
+			"sub_path": "process/0.12mm Standard @Snapmaker U1 (0.2 nozzle).json"
 		},
 		{
 			"name": "0.14 Standard @Snapmaker U1 (0.2 nozzle)",
@@ -527,8 +551,16 @@
 			"sub_path": "process/0.16 Optimal @Snapmaker U1 (0.4 nozzle).json"
 		},
 		{
+			"name": "0.16mm Standard @Snapmaker U1 (0.4 nozzle)",
+			"sub_path": "process/0.16mm Standard @Snapmaker U1 (0.4 nozzle).json"
+		},
+		{
 			"name": "0.18 Standard @Snapmaker U1 (0.6 nozzle)",
 			"sub_path": "process/0.18 Standard @Snapmaker U1 (0.6 nozzle).json"
+		},
+		{
+			"name": "0.18mm Standard @Snapmaker U1 (0.6 nozzle)",
+			"sub_path": "process/0.18mm Standard @Snapmaker U1 (0.6 nozzle).json"
 		},
 		{
 			"name": "0.20 Quality @Snapmaker U1 (0.4 nozzle)",
@@ -555,20 +587,44 @@
 			"sub_path": "process/0.20 Support W @Snapmaker U1 (0.4 nozzle).json"
 		},
 		{
+			"name": "0.20mm High Quality @Snapmaker U1 (0.4 nozzle)",
+			"sub_path": "process/0.20mm High Quality @Snapmaker U1 (0.4 nozzle).json"
+		},
+		{
+			"name": "0.20mm Standard @Snapmaker U1 (0.4 nozzle)",
+			"sub_path": "process/0.20mm Standard @Snapmaker U1 (0.4 nozzle).json"
+		},
+		{
 			"name": "0.24 Draft @Snapmaker U1 (0.4 nozzle)",
 			"sub_path": "process/0.24 Draft @Snapmaker U1 (0.4 nozzle).json"
+		},
+		{
+			"name": "0.24mm Standard @Snapmaker U1 (0.4 nozzle)",
+			"sub_path": "process/0.24mm Standard @Snapmaker U1 (0.4 nozzle).json"
 		},
 		{
 			"name": "0.24 Standard @Snapmaker U1 (0.6 nozzle)",
 			"sub_path": "process/0.24 Standard @Snapmaker U1 (0.6 nozzle).json"
 		},
 		{
+			"name": "0.24mm Standard @Snapmaker U1 (0.6 nozzle)",
+			"sub_path": "process/0.24mm Standard @Snapmaker U1 (0.6 nozzle).json"
+		},
+		{
 			"name": "0.24 Standard @Snapmaker U1 (0.8 nozzle)",
 			"sub_path": "process/0.24 Standard @Snapmaker U1 (0.8 nozzle).json"
 		},
 		{
+			"name": "0.24mm Standard @Snapmaker U1 (0.8 nozzle)",
+			"sub_path": "process/0.24mm Standard @Snapmaker U1 (0.8 nozzle).json"
+		},
+		{
 			"name": "0.28 Extra Draft @Snapmaker U1 (0.4 nozzle)",
 			"sub_path": "process/0.28 Extra Draft @Snapmaker U1 (0.4 nozzle).json"
+		},
+		{
+			"name": "0.28mm Standard @Snapmaker U1 (0.4 nozzle)",
+			"sub_path": "process/0.28mm Standard @Snapmaker U1 (0.4 nozzle).json"
 		},
 		{
 			"name": "0.30 Standard @Snapmaker U1 (0.6 nozzle)",
@@ -579,8 +635,16 @@
 			"sub_path": "process/0.30 Strength @Snapmaker U1 (0.6 nozzle).json"
 		},
 		{
+			"name": "0.30mm Standard @Snapmaker U1 (0.6 nozzle)",
+			"sub_path": "process/0.30mm Standard @Snapmaker U1 (0.6 nozzle).json"
+		},
+		{
 			"name": "0.32 Standard @Snapmaker U1 (0.8 nozzle)",
 			"sub_path": "process/0.32 Standard @Snapmaker U1 (0.8 nozzle).json"
+		},
+		{
+			"name": "0.32mm Standard @Snapmaker U1 (0.8 nozzle)",
+			"sub_path": "process/0.32mm Standard @Snapmaker U1 (0.8 nozzle).json"
 		},
 		{
 			"name": "0.36 Standard @Snapmaker U1 (0.6 nozzle)",
@@ -589,6 +653,14 @@
 		{
 			"name": "0.40 Standard @Snapmaker U1 (0.8 nozzle)",
 			"sub_path": "process/0.40 Standard @Snapmaker U1 (0.8 nozzle).json"
+		},
+		{
+			"name": "0.40mm Standard @Snapmaker U1 (0.8 nozzle)",
+			"sub_path": "process/0.40mm Standard @Snapmaker U1 (0.8 nozzle).json"
+		},
+		{
+			"name": "0.40mm Strength @Snapmaker U1 (0.8 nozzle)",
+			"sub_path": "process/0.40mm Strength @Snapmaker U1 (0.8 nozzle).json"
 		},
 		{
 			"name": "0.42 Standard @Snapmaker U1 (0.6 nozzle)",
@@ -721,12 +793,248 @@
 			"sub_path": "filament/Snapmaker TPU 95A @U1.json"
 		},
 		{
+			"name": "Generic ABS @U1 0.4 nozzle",
+			"sub_path": "filament/Generic ABS @U1 0.4 nozzle.json"
+		},
+		{
+			"name": "Generic BVOH @U1 0.4 nozzle",
+			"sub_path": "filament/Generic BVOH @U1 0.4 nozzle.json"
+		},
+		{
+			"name": "Generic EVA @U1 0.4 nozzle",
+			"sub_path": "filament/Generic EVA @U1 0.4 nozzle.json"
+		},
+		{
+			"name": "Generic EVA @U1 0.6 nozzle",
+			"sub_path": "filament/Generic EVA @U1 0.6 nozzle.json"
+		},
+		{
+			"name": "Generic EVA @U1 0.8 nozzle",
+			"sub_path": "filament/Generic EVA @U1 0.8 nozzle.json"
+		},
+		{
+			"name": "Generic HIPS @U1 0.4 nozzle",
+			"sub_path": "filament/Generic HIPS @U1 0.4 nozzle.json"
+		},
+		{
+			"name": "Generic HIPS @U1 0.6 nozzle",
+			"sub_path": "filament/Generic HIPS @U1 0.6 nozzle.json"
+		},
+		{
+			"name": "Generic HIPS @U1 0.8 nozzle",
+			"sub_path": "filament/Generic HIPS @U1 0.8 nozzle.json"
+		},
+		{
+			"name": "Generic PA @U1 0.4 nozzle",
+			"sub_path": "filament/Generic PA @U1 0.4 nozzle.json"
+		},
+		{
+			"name": "Generic PA @U1 0.6 nozzle",
+			"sub_path": "filament/Generic PA @U1 0.6 nozzle.json"
+		},
+		{
+			"name": "Generic PA @U1 0.8 nozzle",
+			"sub_path": "filament/Generic PA @U1 0.8 nozzle.json"
+		},
+		{
+			"name": "Generic PA-CF @U1 0.4 nozzle",
+			"sub_path": "filament/Generic PA-CF @U1 0.4 nozzle.json"
+		},
+		{
+			"name": "Generic PA-CF @U1 0.6 nozzle",
+			"sub_path": "filament/Generic PA-CF @U1 0.6 nozzle.json"
+		},
+		{
+			"name": "Generic PA-CF @U1 0.8 nozzle",
+			"sub_path": "filament/Generic PA-CF @U1 0.8 nozzle.json"
+		},
+		{
+			"name": "Generic PC @U1 0.4 nozzle",
+			"sub_path": "filament/Generic PC @U1 0.4 nozzle.json"
+		},
+		{
 			"name": "Generic PC @U1 0.6 nozzle",
 			"sub_path": "filament/Generic PC @U1 0.6 nozzle.json"
 		},
 		{
 			"name": "Generic PC @U1 0.8 nozzle",
 			"sub_path": "filament/Generic PC @U1 0.8 nozzle.json"
+		},
+		{
+			"name": "Generic PCTG @U1 0.4 nozzle",
+			"sub_path": "filament/Generic PCTG @U1 0.4 nozzle.json"
+		},
+		{
+			"name": "Generic PE @U1 0.4 nozzle",
+			"sub_path": "filament/Generic PE @U1 0.4 nozzle.json"
+		},
+		{
+			"name": "Generic PE @U1 0.6 nozzle",
+			"sub_path": "filament/Generic PE @U1 0.6 nozzle.json"
+		},
+		{
+			"name": "Generic PE @U1 0.8 nozzle",
+			"sub_path": "filament/Generic PE @U1 0.8 nozzle.json"
+		},
+		{
+			"name": "Generic PE-CF @U1 0.4 nozzle",
+			"sub_path": "filament/Generic PE-CF @U1 0.4 nozzle.json"
+		},
+		{
+			"name": "Generic PE-CF @U1 0.6 nozzle",
+			"sub_path": "filament/Generic PE-CF @U1 0.6 nozzle.json"
+		},
+		{
+			"name": "Generic PE-CF @U1 0.8 nozzle",
+			"sub_path": "filament/Generic PE-CF @U1 0.8 nozzle.json"
+		},
+		{
+			"name": "Generic PETG-GF @U1 0.4 nozzle",
+			"sub_path": "filament/Generic PETG-GF @U1 0.4 nozzle.json"
+		},
+		{
+			"name": "Generic PHA @U1 0.4 nozzle",
+			"sub_path": "filament/Generic PHA @U1 0.4 nozzle.json"
+		},
+		{
+			"name": "Generic PHA @U1 0.6 nozzle",
+			"sub_path": "filament/Generic PHA @U1 0.6 nozzle.json"
+		},
+		{
+			"name": "Generic PHA @U1 0.8 nozzle",
+			"sub_path": "filament/Generic PHA @U1 0.8 nozzle.json"
+		},
+		{
+			"name": "Generic PVA @U1 0.4 nozzle",
+			"sub_path": "filament/Generic PVA @U1 0.4 nozzle.json"
+		},
+		{
+			"name": "Generic PVA @U1 0.6 nozzle",
+			"sub_path": "filament/Generic PVA @U1 0.6 nozzle.json"
+		},
+		{
+			"name": "Generic PVA @U1 0.8 nozzle",
+			"sub_path": "filament/Generic PVA @U1 0.8 nozzle.json"
+		},
+		{
+			"name": "Generic Support For PLA @U1 0.4 nozzle",
+			"sub_path": "filament/Generic Support For PLA @U1 0.4 nozzle.json"
+		},
+		{
+			"name": "Generic TPU 90A @U1 0.4 nozzle",
+			"sub_path": "filament/Generic TPU 90A @U1 0.4 nozzle.json"
+		},
+		{
+			"name": "Generic TPU 90A @U1 0.6 nozzle",
+			"sub_path": "filament/Generic TPU 90A @U1 0.6 nozzle.json"
+		},
+		{
+			"name": "Generic TPU 90A @U1 0.8 nozzle",
+			"sub_path": "filament/Generic TPU 90A @U1 0.8 nozzle.json"
+		},
+		{
+			"name": "Generic TPU 95A HF @U1 0.4 nozzle",
+			"sub_path": "filament/Generic TPU 95A HF @U1 0.4 nozzle.json"
+		},
+		{
+			"name": "Snapmaker Nylon @U1 0.4 nozzle",
+			"sub_path": "filament/Snapmaker Nylon @U1 0.4 nozzle.json"
+		},
+		{
+			"name": "Snapmaker Nylon @U1 0.6 nozzle",
+			"sub_path": "filament/Snapmaker Nylon @U1 0.6 nozzle.json"
+		},
+		{
+			"name": "Snapmaker Nylon @U1 0.8 nozzle",
+			"sub_path": "filament/Snapmaker Nylon @U1 0.8 nozzle.json"
+		},
+		{
+			"name": "Snapmaker PAHT-CF @U1 0.4 nozzle",
+			"sub_path": "filament/Snapmaker PAHT-CF @U1 0.4 nozzle.json"
+		},
+		{
+			"name": "Snapmaker PAHT-CF @U1 0.6 nozzle",
+			"sub_path": "filament/Snapmaker PAHT-CF @U1 0.6 nozzle.json"
+		},
+		{
+			"name": "Snapmaker PAHT-CF @U1 0.8 nozzle",
+			"sub_path": "filament/Snapmaker PAHT-CF @U1 0.8 nozzle.json"
+		},
+		{
+			"name": "Snapmaker PLA Aero @U1 0.4 nozzle",
+			"sub_path": "filament/Snapmaker PLA Aero @U1 0.4 nozzle.json"
+		},
+		{
+			"name": "Snapmaker PLA Aero @U1 0.6 nozzle",
+			"sub_path": "filament/Snapmaker PLA Aero @U1 0.6 nozzle.json"
+		},
+		{
+			"name": "Snapmaker PLA Aero @U1 0.8 nozzle",
+			"sub_path": "filament/Snapmaker PLA Aero @U1 0.8 nozzle.json"
+		},
+		{
+			"name": "Snapmaker PLA Full Spectrum @U1 0.2 nozzle",
+			"sub_path": "filament/Snapmaker PLA Full Spectrum @U1 0.2 nozzle.json"
+		},
+		{
+			"name": "Snapmaker PLA Full Spectrum @U1 0.6 nozzle",
+			"sub_path": "filament/Snapmaker PLA Full Spectrum @U1 0.6 nozzle.json"
+		},
+		{
+			"name": "Snapmaker PLA Gradient @U1 0.2 nozzle",
+			"sub_path": "filament/Snapmaker PLA Gradient @U1 0.2 nozzle.json"
+		},
+		{
+			"name": "Snapmaker PLA Gradient @U1 0.4 nozzle",
+			"sub_path": "filament/Snapmaker PLA Gradient @U1 0.4 nozzle.json"
+		},
+		{
+			"name": "Snapmaker PLA Gradient @U1 0.6 nozzle",
+			"sub_path": "filament/Snapmaker PLA Gradient @U1 0.6 nozzle.json"
+		},
+		{
+			"name": "Snapmaker PLA Gradient @U1 0.8 nozzle",
+			"sub_path": "filament/Snapmaker PLA Gradient @U1 0.8 nozzle.json"
+		},
+		{
+			"name": "Snapmaker PLA Marble @U1 0.4 nozzle",
+			"sub_path": "filament/Snapmaker PLA Marble @U1 0.4 nozzle.json"
+		},
+		{
+			"name": "Snapmaker PLA Marble @U1 0.6 nozzle",
+			"sub_path": "filament/Snapmaker PLA Marble @U1 0.6 nozzle.json"
+		},
+		{
+			"name": "Snapmaker PLA Marble @U1 0.8 nozzle",
+			"sub_path": "filament/Snapmaker PLA Marble @U1 0.8 nozzle.json"
+		},
+		{
+			"name": "Snapmaker PLA Starlight @U1 0.4 nozzle",
+			"sub_path": "filament/Snapmaker PLA Starlight @U1 0.4 nozzle.json"
+		},
+		{
+			"name": "Snapmaker PLA Starlight @U1 0.6 nozzle",
+			"sub_path": "filament/Snapmaker PLA Starlight @U1 0.6 nozzle.json"
+		},
+		{
+			"name": "Snapmaker PLA Starlight @U1 0.8 nozzle",
+			"sub_path": "filament/Snapmaker PLA Starlight @U1 0.8 nozzle.json"
+		},
+		{
+			"name": "Snapmaker Support For PLA @U1 0.2 nozzle",
+			"sub_path": "filament/Snapmaker Support For PLA @U1 0.2 nozzle.json"
+		},
+		{
+			"name": "Snapmaker Support For PLA @U1 0.4 nozzle",
+			"sub_path": "filament/Snapmaker Support For PLA @U1 0.4 nozzle.json"
+		},
+		{
+			"name": "Snapmaker Support For PLA @U1 0.6 nozzle",
+			"sub_path": "filament/Snapmaker Support For PLA @U1 0.6 nozzle.json"
+		},
+		{
+			"name": "Snapmaker Support For PLA @U1 0.8 nozzle",
+			"sub_path": "filament/Snapmaker Support For PLA @U1 0.8 nozzle.json"
 		},
 		{
 			"name": "fdm_filament_abs",
@@ -1333,6 +1641,18 @@
 			"sub_path": "filament/Snapmaker ABS @U1.json"
 		},
 		{
+			"name": "Snapmaker ABS @U1 0.2 nozzle",
+			"sub_path": "filament/Snapmaker ABS @U1 0.2 nozzle.json"
+		},
+		{
+			"name": "Snapmaker ABS @U1 0.6 nozzle",
+			"sub_path": "filament/Snapmaker ABS @U1 0.6 nozzle.json"
+		},
+		{
+			"name": "Snapmaker ABS @U1 0.8 nozzle",
+			"sub_path": "filament/Snapmaker ABS @U1 0.8 nozzle.json"
+		},
+		{
 			"name": "Snapmaker ABS Benchy @U1",
 			"sub_path": "filament/Snapmaker ABS Benchy @U1.json"
 		},
@@ -1383,6 +1703,18 @@
 		{
 			"name": "Snapmaker ASA @U1",
 			"sub_path": "filament/Snapmaker ASA @U1.json"
+		},
+		{
+			"name": "Snapmaker ASA @U1 0.2 nozzle",
+			"sub_path": "filament/Snapmaker ASA @U1 0.2 nozzle.json"
+		},
+		{
+			"name": "Snapmaker ASA @U1 0.6 nozzle",
+			"sub_path": "filament/Snapmaker ASA @U1 0.6 nozzle.json"
+		},
+		{
+			"name": "Snapmaker ASA @U1 0.8 nozzle",
+			"sub_path": "filament/Snapmaker ASA @U1 0.8 nozzle.json"
 		},
 		{
 			"name": "Snapmaker ASA",
@@ -1529,6 +1861,18 @@
 			"sub_path": "filament/Snapmaker PETG @U1.json"
 		},
 		{
+			"name": "Snapmaker PETG @U1 0.2 nozzle",
+			"sub_path": "filament/Snapmaker PETG @U1 0.2 nozzle.json"
+		},
+		{
+			"name": "Snapmaker PETG @U1 0.6 nozzle",
+			"sub_path": "filament/Snapmaker PETG @U1 0.6 nozzle.json"
+		},
+		{
+			"name": "Snapmaker PETG @U1 0.8 nozzle",
+			"sub_path": "filament/Snapmaker PETG @U1 0.8 nozzle.json"
+		},
+		{
 			"name": "Snapmaker PETG",
 			"sub_path": "filament/Snapmaker PETG.json"
 		},
@@ -1571,6 +1915,14 @@
 		{
 			"name": "Snapmaker PETG-CF @U1",
 			"sub_path": "filament/Snapmaker PETG-CF @U1.json"
+		},
+		{
+			"name": "Snapmaker PETG-CF @U1 0.6 nozzle",
+			"sub_path": "filament/Snapmaker PETG-CF @U1 0.6 nozzle.json"
+		},
+		{
+			"name": "Snapmaker PETG-CF @U1 0.8 nozzle",
+			"sub_path": "filament/Snapmaker PETG-CF @U1 0.8 nozzle.json"
 		},
 		{
 			"name": "Snapmaker PETG-CF",
@@ -1827,6 +2179,14 @@
 		{
 			"name": "Snapmaker PLA Glow @U1 0.4 nozzle",
 			"sub_path": "filament/Snapmaker PLA Glow @U1 0.4 nozzle.json"
+		},
+		{
+			"name": "Snapmaker PLA Glow @U1 0.6 nozzle",
+			"sub_path": "filament/Snapmaker PLA Glow @U1 0.6 nozzle.json"
+		},
+		{
+			"name": "Snapmaker PLA Glow @U1 0.8 nozzle",
+			"sub_path": "filament/Snapmaker PLA Glow @U1 0.8 nozzle.json"
 		},
 		{
 			"name": "Snapmaker PLA Metal @U1",
